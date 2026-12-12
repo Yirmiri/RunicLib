@@ -145,4 +145,10 @@ public class FabricRLRegistryHelper implements RLRegistryHelper {
         RecipeSerializer<T> registered = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, RunicLib.customid(modid, id), serializer);
         return () -> registered;
     }
+
+    @Override
+    public <T extends Fluid> Supplier<T> registerFluid(String modid, String id, Supplier<T> supplier) {
+        T registered = Registry.register(BuiltInRegistries.FLUID, RunicLib.customid(modid, id), supplier.get());
+        return () -> registered;
+    }
 }

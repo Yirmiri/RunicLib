@@ -107,6 +107,8 @@ public interface RLRegistryHelper {
 
     <T extends Recipe<?>> Supplier<RecipeSerializer<T>> registerRecipeSerializer(String modid, String id, RecipeSerializer<T> serializer);
 
+    <T extends Fluid> Supplier<T> registerFluid(String modid, String id, Supplier<T> supplier);
+
     @FunctionalInterface
     interface BlockEntitySupplier<T extends BlockEntity> {
         T create(BlockPos pos, BlockState state);

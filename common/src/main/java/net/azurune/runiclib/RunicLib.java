@@ -36,7 +36,6 @@ public class RunicLib {
 
 //todo - @artyriain
 //mod loaded condition for jsons (for integration)
-//fluid registry
 
 //todo - extras required for new fluid
 //dripstone conversion

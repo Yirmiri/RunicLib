@@ -5,6 +5,7 @@ import net.azurune.runiclib.core.platform.services.RLRegistryHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -182,5 +183,13 @@ public class ForgeRLRegistryHelper implements RLRegistryHelper {
         deferredRegister.register(modEventBus);
 
         return deferredRegister.register(id, () -> serializer);
+    }
+
+    @Override
+    public <T extends Fluid> Supplier<T> registerFluid(String modid, String id, Supplier<T> supplier) {
+        DeferredRegister<Fluid> deferredRegister = DeferredRegister.create(Registries.FLUID, modid);
+        deferredRegister.register(modEventBus);
+
+        return deferredRegister.register(id, supplier);
     }
 }
